@@ -1,5 +1,5 @@
 <?php
-include_once "Soporte.php";
+require_once "Soporte.php";
 class CintaVideo extends Soporte {
     private $duracion;
 
