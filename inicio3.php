@@ -1,5 +1,7 @@
 <?php
-include_once __DIR__."/../modelo/Videoclub.php"; // No incluimos nada más
+include_once __DIR__."/modelo/Videoclub.php"; // No incluimos nada más
+
+use Dwes\ProyectoVideoclub\Videoclub;
 
 $vc = new Videoclub("Severo 8A"); 
 

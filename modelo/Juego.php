@@ -1,5 +1,7 @@
 <?php
-require_once "Soporte.php";
+namespace Dwes\ProyectoVideoclub;
+
+include_once "Soporte.php";
 
 //Creo la clase Juego que hereda de Soporte
 class Juego extends Soporte {

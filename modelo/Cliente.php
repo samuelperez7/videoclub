@@ -1,8 +1,7 @@
 <?php
-require_once 'Soporte.php';
-require_once 'Dvd.php';
-require_once 'Juego.php';
-require_once 'CintaVideo.php';
+namespace Dwes\ProyectoVideoclub;
+
+include_once 'Soporte.php';
 
 class Cliente
 {

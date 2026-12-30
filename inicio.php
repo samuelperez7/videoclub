@@ -1,9 +1,12 @@
 <?php
 
-include_once __DIR__."/../modelo/Soporte.php";
-include_once __DIR__."/../modelo/CintaVideo.php";
-include_once __DIR__."/../modelo/Dvd.php";
-include_once __DIR__."/../modelo/Juego.php";
+include_once __DIR__."/modelo/CintaVideo.php";
+include_once __DIR__."/modelo/Dvd.php";
+include_once __DIR__."/modelo/Juego.php";
+
+use Dwes\ProyectoVideoclub\CintaVideo;
+use Dwes\ProyectoVideoclub\Dvd;
+use Dwes\ProyectoVideoclub\Juego;
 
 // Soporte ahora es abstracta y no se puede instanciar, así que usamos una de sus hijas
 $soporte1 = new CintaVideo("Tenet", 22, 3, 150);

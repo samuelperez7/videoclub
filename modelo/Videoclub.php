@@ -1,10 +1,11 @@
 <?php
+namespace Dwes\ProyectoVideoclub;
 
-require_once "Soporte.php";
-require_once "CintaVideo.php";
-require_once "Dvd.php";
-require_once "Juego.php";
-require_once "Cliente.php";
+include_once "Soporte.php";
+include_once "CintaVideo.php";
+include_once "Dvd.php";
+include_once "Juego.php";
+include_once "Cliente.php";
 
 class Videoclub
 {

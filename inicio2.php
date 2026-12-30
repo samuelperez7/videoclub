@@ -1,8 +1,13 @@
 <?php
-include_once __DIR__."/../modelo/CintaVideo.php";
-include_once __DIR__."/../modelo/Dvd.php";
-include_once __DIR__."/../modelo/Juego.php";
-include_once __DIR__."/../modelo/Cliente.php";
+include_once __DIR__."/modelo/CintaVideo.php";
+include_once __DIR__."/modelo/Dvd.php";
+include_once __DIR__."/modelo/Juego.php";
+include_once __DIR__."/modelo/Cliente.php";
+
+use Dwes\ProyectoVideoclub\CintaVideo;
+use Dwes\ProyectoVideoclub\Dvd;
+use Dwes\ProyectoVideoclub\Juego;
+use Dwes\ProyectoVideoclub\Cliente;
 
 //instanciamos un par de objetos cliente
 $cliente1 = new Cliente("Bruce Wayne", 23);
