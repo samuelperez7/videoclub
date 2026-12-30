@@ -1,14 +1,17 @@
 <?php
-class Soporte {
-    public $titulo;
-    protected $numero;
-    private $precio;
+
+require_once "Resumible.php";
+
+class Soporte implements Resumible{
+    public string $titulo;
+    protected int $numero;
+    private float $precio;
 
     // IVA del 21 %
-    private static $IVA = 0.21;
+    private static float $IVA = 0.21;
 
     // Constructor
-    public function __construct($titulo, $numero, $precio) {
+    public function __construct(string $titulo, int $numero, float $precio) {
         $this->titulo = $titulo;
         $this->numero = $numero;
         $this->precio = $precio;
@@ -30,10 +33,9 @@ class Soporte {
     }
 
     // Muestra un resumen del soporte
-    public function muestraResumen() {
+    public function muestraResumen():void {
         echo "<br>Título: " . $this->titulo;
         echo "<br>Número: " . $this->numero;
         echo "<br>Precio: " . $this->getPrecio() . " euros";
     }
 }
-?>

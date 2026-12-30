@@ -1,10 +1,9 @@
 <?php
 
-include "Soporte.php";
-include "CintaVideo.php";
-include "Dvd.php";
-include "Juego.php";
-
+include_once __DIR__."/../modelo/Soporte.php";
+include_once __DIR__."/../modelo/CintaVideo.php";
+include_once __DIR__."/../modelo/Dvd.php";
+include_once __DIR__."/../modelo/Juego.php";
 
 $soporte1 = new Soporte("Tenet", 22, 3);
 echo "<strong>" . $soporte1->titulo . "</strong>";
@@ -18,7 +17,6 @@ echo "<br>Precio: " . $miCinta->getPrecio() . " euros";
 echo "<br>Precio IVA incluido: " . $miCinta->getPrecioConIva() . " euros";
 $miCinta->muestraResumen();
 
-
 $miDvd = new Dvd("Origen", 24, 15, "es,en,fr", "16:9"); 
 echo "<strong>" . $miDvd->titulo . "</strong>"; 
 echo "<br>Precio: " . $miDvd->getPrecio() . " euros"; 
@@ -30,8 +28,3 @@ echo "<strong>" . $miJuego->titulo . "</strong>";
 echo "<br>Precio: " . $miJuego->getPrecio() . " euros"; 
 echo "<br>Precio IVA incluido: " . $miJuego->getPrecioConIva() . " euros";
 $miJuego->muestraResumen();
-
-
-
-
-?>

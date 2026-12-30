@@ -8,7 +8,14 @@ class Juego extends Soporte {
     private int $minNumJugadores;
     private int $maxNumJugadores;
 
-    public function __construct($titulo, $numero, $precio, $consola, $minNumJugadores, $maxNumJugadores) {
+    public function __construct(
+        string $titulo,
+        int $numero,
+        float $precio,
+        string $consola,
+        int $minNumJugadores,
+        int $maxNumJugadores
+    ) {
         parent::__construct($titulo, $numero, $precio);
         $this->consola = $consola;
         $this->minNumJugadores = $minNumJugadores;
@@ -17,22 +24,21 @@ class Juego extends Soporte {
 
     public function muestraJugadoresPosibles() {
         // Si el numero maximo de jugadores es igual que el minimo es solo para un jugador
-        if ($this->minNumJugadores == $this->maxNumJugadores) {
-            echo "Para un jugador";
+        if ($this->minNumJugadores === 1 && $this->maxNumJugadores === 1) {
+            echo "<br>Para un jugador";
             // Si pide un numero minimo de jugadores que es el 1 , se muestra el maximo de jugadores que se puede jugar
-        } else if ($this->minNumJugadores == 1) {
-            echo "Para " . $this->maxNumJugadores . " jugadores";
+        } else if ($this->minNumJugadores === $this->maxNumJugadores) {
+            echo "<br>Para {$this->maxNumJugadores} jugadores";
 
             //Sino muestra de cuantos jugadores es el minimo y cual es el maximo
         } else {
-            echo "De " . $this->minNumJugadores . " a " . $this->maxNumJugadores . " jugadores";
+            echo "<br>De {$this->minNumJugadores} a {$this->maxNumJugadores} jugadores";
         }
     }
 
-    public function muestraResumen() {
+    public function muestraResumen():void {
         parent::muestraResumen();
-        echo "<br>Consola: " . $this->consola;
-        echo "<br>Jugadores: ";
+        echo "<br>Consola: {$this->consola}";
         $this->muestraJugadoresPosibles();
     }
 }

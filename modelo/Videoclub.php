@@ -1,30 +1,106 @@
 <?php
-include "Soporte.php";
-class VideoClub{
+
+require_once "Soporte.php";
+require_once "CintaVideo.php";
+require_once "Dvd.php";
+require_once "Juego.php";
+require_once "Cliente.php";
+
+class Videoclub
+{
     private string $nombre;
-
-    //Es un array de Soporte
     private array $productos = [];
-
-    public function agregar(string $item): void{
-        $this->productos[] = $item;
-    }
-
-  //Es un array de Cliente
+    private int $numProductos = 0;
     private array $socios = [];
+    private int $numSocios = 0;
 
-    public function agregarSocios(string $itemSocios): void{
-        $this->socios[] = $itemSocios;
+    public function __construct(string $nombre)
+    {
+        $this->nombre = $nombre;
     }
 
-
-
+    private function incluirProducto(Soporte $producto): void
+    {
+        $this->productos[] = $producto;
+        $this->numProductos++;
     }
 
-  
+    public function incluirCintaVideo(string $titulo, float $precio, int $duracion): void
+    {
+        $numero = $this->numProductos + 1;
+        $this->incluirProducto(new CintaVideo($titulo, $numero, $precio, $duracion));
+    }
 
+    public function incluirDvd(string $titulo, float $precio, string $idiomas, string $formatoPantalla): void
+    {
+        $numero = $this->numProductos + 1;
+        $this->incluirProducto(new Dvd($titulo, $numero, $precio, $idiomas, $formatoPantalla));
+    }
 
+    public function incluirJuego(
+        string $titulo,
+        float $precio,
+        string $consola,
+        int $minNumJugadores,
+        int $maxNumJugadores
+    ): void {
+        $numero = $this->numProductos + 1;
+        $this->incluirProducto(new Juego($titulo, $numero, $precio, $consola, $minNumJugadores, $maxNumJugadores));
+    }
 
+    public function incluirSocio(string $nombre, int $maxAlquilerConcurrente = 3): void
+    {
+        $numero = $this->numSocios + 1;
+        $this->socios[] = new Cliente($nombre, $numero, $maxAlquilerConcurrente);
+        $this->numSocios++;
+    }
 
+    public function listarProductos(): void
+    {
+        echo "<br><h3>Productos en {$this->nombre} ({$this->numProductos})</h3>";
+        foreach ($this->productos as $producto) {
+            $producto->muestraResumen();
+        }
+    }
 
-?>
+    public function listarSocios(): void
+    {
+        echo "<br><h3>Socios en {$this->nombre} ({$this->numSocios})</h3>";
+        foreach ($this->socios as $socio) {
+            $socio->muestraResumen();
+        }
+    }
+
+    public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): void
+    {
+        $socio = $this->buscarSocio($numeroCliente);
+        $producto = $this->buscarProducto($numeroSoporte);
+
+        if ($socio === null || $producto === null) {
+            echo "<br>No se ha podido realizar el alquiler: socio o producto inexistente.";
+            return;
+        }
+
+        $socio->alquilar($producto);
+    }
+
+    private function buscarSocio(int $numeroCliente): ?Cliente
+    {
+        foreach ($this->socios as $socio) {
+            if ($socio->getNumero() === $numeroCliente) {
+                return $socio;
+            }
+        }
+        return null;
+    }
+
+    private function buscarProducto(int $numeroSoporte): ?Soporte
+    {
+        foreach ($this->productos as $producto) {
+            if ($producto->getNumero() === $numeroSoporte) {
+                return $producto;
+            }
+        }
+        return null;
+    }
+}

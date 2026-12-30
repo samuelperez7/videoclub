@@ -1,24 +1,22 @@
 <?php
 require_once "Soporte.php";
 
-class Dvd extends Soporte {
-
-    private string $idiomas;
+class Dvd extends Soporte
+{
+    public string $idiomas;
     private string $formatoPantalla;
 
-    public function __construct($titulo, $numero, $precio, $idiomas, $formatoPantalla) {
-
+    public function __construct(string $titulo, int $numero, float $precio, string $idiomas, string $formatoPantalla)
+    {
         parent::__construct($titulo, $numero, $precio);
-
         $this->idiomas = $idiomas;
         $this->formatoPantalla = $formatoPantalla;
     }
 
-    public function muestraResumen() {
-
+    public function muestraResumen():void
+    {
         parent::muestraResumen();
-
-        echo "<br>Idiomas: " . $this->idiomas;
-        echo "<br>Formato de pantalla: " . $this->formatoPantalla;
+        echo "<br>Idiomas: {$this->idiomas}";
+        echo "<br>Formato de pantalla: {$this->formatoPantalla}";
     }
 }
