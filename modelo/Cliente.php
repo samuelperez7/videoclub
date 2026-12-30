@@ -40,14 +40,15 @@ class Cliente
             if (count($this->soportesAlquilados) < $this->maxAlquilerConcurrente) {
                 $this->soportesAlquilados[] = $s;
                 $this->numSoportesAlquilados++;
-                echo 'Soporte alquilado con exito.';
+                echo "<br><br>Alquilado soporte a: {$this->nombre}";
+                $s->muestraResumen();
                 return true;
             } else {
-                echo 'Error: Has superado el cupo de alquileres concurrentes.';
+                echo "<br><br>Este cliente tiene " . count($this->soportesAlquilados) . " elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
                 return false;
             }
         } else {
-            echo 'Error: El soporte ya esta siendo alquilado';
+            echo "<br><br>El cliente ya tiene alquilado el soporte {$s->titulo}";
             return false;
         }
     }
@@ -64,34 +65,40 @@ class Cliente
 
     public function devolver(int $numSoporte): bool
     {
+        if (count($this->soportesAlquilados) === 0) {
+            echo "<br><br>Este cliente no tiene alquilado ningún elemento";
+            return false;
+        }
+
         for ($i = 0; $i < count($this->soportesAlquilados); $i++) {
             if ($this->soportesAlquilados[$i]->getNumero() === $numSoporte) {
                 array_splice($this->soportesAlquilados, $i, 1);
-                echo "<br>Soporte devuelto correctamente.";
+                echo "<br><br>Soporte devuelto correctamente.";
                 return true;
             }
         }
-        echo "<br>No se ha podido encontrar el soporte en los alquileres de este cliente.";
+        echo "<br><br>No se ha podido encontrar el soporte en los alquileres de este cliente.";
         return false;
     }
 
     public function listaAlquileres(): void
     {
         $total = count($this->soportesAlquilados);
-        echo "<br>El cliente {$this->nombre} tiene {$total} alquiler(es) activos.";
+        echo "<br><br>El cliente {$this->nombre} tiene {$total} soportes alquilados";
 
         if ($total === 0) {
             return;
         }
 
         foreach ($this->soportesAlquilados as $soporte) {
-            echo "<br>- " . $soporte->titulo;
+            echo "<br>";
+            $soporte->muestraResumen();
         }
     }
 
     public function muestraResumen(): void
     {
-        echo "<br>Cliente: {$this->nombre} | Alquileres activos: " . count($this->soportesAlquilados);
+        echo "<br>Cliente {$this->numero}: {$this->nombre}<br>Alquileres actuales: " . count($this->soportesAlquilados);
     }
 
 }

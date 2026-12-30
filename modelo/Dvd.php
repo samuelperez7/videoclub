@@ -15,8 +15,9 @@ class Dvd extends Soporte
 
     public function muestraResumen():void
     {
+        echo "<br>Película en DVD:";
         parent::muestraResumen();
         echo "<br>Idiomas: {$this->idiomas}";
-        echo "<br>Formato de pantalla: {$this->formatoPantalla}";
+        echo "<br>Formato Pantalla: {$this->formatoPantalla}";
     }
 }

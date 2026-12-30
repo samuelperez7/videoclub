@@ -2,7 +2,11 @@
 
 require_once "Resumible.php";
 
-class Soporte implements Resumible{
+// Es abstracta porque un "soporte" genérico no existe en el videoclub: solo existen
+// cintas, dvds y juegos. Así PHP impide hacer new Soporte(...) y la clase solo sirve
+// como base común para sus hijos.
+// Los hijos no necesitan poner "implements Resumible": lo heredan de Soporte.
+abstract class Soporte implements Resumible{
     public string $titulo;
     protected int $numero;
     private float $precio;
@@ -34,8 +38,7 @@ class Soporte implements Resumible{
 
     // Muestra un resumen del soporte
     public function muestraResumen():void {
-        echo "<br>Título: " . $this->titulo;
-        echo "<br>Número: " . $this->numero;
-        echo "<br>Precio: " . $this->getPrecio() . " euros";
+        echo "<br>" . $this->titulo;
+        echo "<br>" . $this->getPrecio() . " € (IVA no incluido)";
     }
 }

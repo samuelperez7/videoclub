@@ -4,7 +4,7 @@ require_once "Soporte.php";
 //Creo la clase Juego que hereda de Soporte
 class Juego extends Soporte {
 
-    private string $consola;
+    public string $consola;
     private int $minNumJugadores;
     private int $maxNumJugadores;
 
@@ -37,8 +37,8 @@ class Juego extends Soporte {
     }
 
     public function muestraResumen():void {
+        echo "<br>Juego para: {$this->consola}";
         parent::muestraResumen();
-        echo "<br>Consola: {$this->consola}";
         $this->muestraJugadoresPosibles();
     }
 }

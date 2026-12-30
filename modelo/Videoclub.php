@@ -23,17 +23,18 @@ class Videoclub
     {
         $this->productos[] = $producto;
         $this->numProductos++;
+        echo "<br>Incluido soporte {$producto->getNumero()}";
     }
 
     public function incluirCintaVideo(string $titulo, float $precio, int $duracion): void
     {
-        $numero = $this->numProductos + 1;
+        $numero = $this->numProductos;
         $this->incluirProducto(new CintaVideo($titulo, $numero, $precio, $duracion));
     }
 
     public function incluirDvd(string $titulo, float $precio, string $idiomas, string $formatoPantalla): void
     {
-        $numero = $this->numProductos + 1;
+        $numero = $this->numProductos;
         $this->incluirProducto(new Dvd($titulo, $numero, $precio, $idiomas, $formatoPantalla));
     }
 
@@ -44,21 +45,23 @@ class Videoclub
         int $minNumJugadores,
         int $maxNumJugadores
     ): void {
-        $numero = $this->numProductos + 1;
+        $numero = $this->numProductos;
         $this->incluirProducto(new Juego($titulo, $numero, $precio, $consola, $minNumJugadores, $maxNumJugadores));
     }
 
     public function incluirSocio(string $nombre, int $maxAlquilerConcurrente = 3): void
     {
-        $numero = $this->numSocios + 1;
+        $numero = $this->numSocios;
         $this->socios[] = new Cliente($nombre, $numero, $maxAlquilerConcurrente);
         $this->numSocios++;
+        echo "<br>Incluido socio {$numero}";
     }
 
     public function listarProductos(): void
     {
         echo "<br><h3>Productos en {$this->nombre} ({$this->numProductos})</h3>";
-        foreach ($this->productos as $producto) {
+        foreach ($this->productos as $i => $producto) {
+            echo "<br><br>" . ($i + 1) . ".-";
             $producto->muestraResumen();
         }
     }
@@ -66,7 +69,8 @@ class Videoclub
     public function listarSocios(): void
     {
         echo "<br><h3>Socios en {$this->nombre} ({$this->numSocios})</h3>";
-        foreach ($this->socios as $socio) {
+        foreach ($this->socios as $i => $socio) {
+            echo "<br><br>" . ($i + 1) . ".-";
             $socio->muestraResumen();
         }
     }

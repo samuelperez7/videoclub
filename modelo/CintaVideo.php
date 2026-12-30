@@ -11,6 +11,7 @@ class CintaVideo extends Soporte {
 
     // Sobrescribimos muestraResumen()
     public function muestraResumen():void {
+        echo "<br>Película en VHS:";
         parent::muestraResumen();
         echo "<br>Duración: {$this->duracion} minutos";
     }
