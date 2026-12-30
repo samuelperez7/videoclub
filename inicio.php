@@ -1,8 +1,5 @@
 <?php
-
-include_once __DIR__."/modelo/CintaVideo.php";
-include_once __DIR__."/modelo/Dvd.php";
-include_once __DIR__."/modelo/Juego.php";
+include_once __DIR__."/autoload.php"; // No incluimos nada más
 
 use Dwes\ProyectoVideoclub\CintaVideo;
 use Dwes\ProyectoVideoclub\Dvd;

@@ -1,8 +1,6 @@
 <?php
 namespace Dwes\ProyectoVideoclub;
 
-include_once "Resumible.php";
-
 // Es abstracta porque un "soporte" genérico no existe en el videoclub: solo existen
 // cintas, dvds y juegos. Así PHP impide hacer new Soporte(...) y la clase solo sirve
 // como base común para sus hijos.
