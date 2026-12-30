@@ -19,14 +19,14 @@ $vc->listarProductos();
 $vc->incluirSocio("Amancio Ortega"); 
 $vc->incluirSocio("Pablo Picasso", 2); 
 
-$vc->alquilaSocioProducto(1,2); 
-$vc->alquilaSocioProducto(1,3); 
-//alquilo otra vez el soporte 2 al socio 1. 
-// no debe dejarme porque ya lo tiene alquilado 
-$vc->alquilaSocioProducto(1,2); 
-//alquilo el soporte 6 al socio 1. 
-//no se puede porque el socio 1 tiene 2 alquileres como máximo 
-$vc->alquilaSocioProducto(1,6); 
+//alquilo encadenando los métodos:
+// - el 2 y el 3 al socio 1
+// - otra vez el 2: no debe dejarme porque ya lo tiene alquilado
+// - el 6: no se puede porque el socio 1 tiene 2 alquileres como máximo
+$vc->alquilaSocioProducto(1,2)
+    ->alquilaSocioProducto(1,3)
+    ->alquilaSocioProducto(1,2)
+    ->alquilaSocioProducto(1,6);
 
 //listo los socios 
 $vc->listarSocios();

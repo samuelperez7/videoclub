@@ -75,17 +75,19 @@ class Videoclub
         }
     }
 
-    public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): void
+    // Devuelve el propio videoclub ($this) para poder encadenar llamadas
+    public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): self
     {
         $socio = $this->buscarSocio($numeroCliente);
         $producto = $this->buscarProducto($numeroSoporte);
 
         if ($socio === null || $producto === null) {
             echo "<br>No se ha podido realizar el alquiler: socio o producto inexistente.";
-            return;
+            return $this;
         }
 
         $socio->alquilar($producto);
+        return $this;
     }
 
     private function buscarSocio(int $numeroCliente): ?Cliente

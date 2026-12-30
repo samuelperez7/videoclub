@@ -34,7 +34,8 @@ class Cliente
     }
 
     // Metodos
-    public function alquilar(Soporte $s): bool
+    // Devuelve el propio cliente ($this) para poder encadenar llamadas
+    public function alquilar(Soporte $s): self
     {
         if (!in_array($s, $this->soportesAlquilados, true)) {
             if (count($this->soportesAlquilados) < $this->maxAlquilerConcurrente) {
@@ -42,15 +43,13 @@ class Cliente
                 $this->numSoportesAlquilados++;
                 echo "<br><br>Alquilado soporte a: {$this->nombre}";
                 $s->muestraResumen();
-                return true;
             } else {
                 echo "<br><br>Este cliente tiene " . count($this->soportesAlquilados) . " elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
-                return false;
             }
         } else {
             echo "<br><br>El cliente ya tiene alquilado el soporte {$s->titulo}";
-            return false;
         }
+        return $this;
     }
 
     public function tieneAlquilado(Soporte $s): bool
