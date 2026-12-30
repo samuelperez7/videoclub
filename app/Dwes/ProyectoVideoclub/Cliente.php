@@ -1,6 +1,10 @@
 <?php
 namespace Dwes\ProyectoVideoclub;
 
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+
 class Cliente
 {
     public string $nombre;
@@ -30,22 +34,36 @@ class Cliente
         return $this->numSoportesAlquilados;
     }
 
+    // Cuántos soportes más puede alquilar ahora mismo
+    public function getCupoDisponible(): int
+    {
+        return $this->maxAlquilerConcurrente - count($this->soportesAlquilados);
+    }
+
     // Metodos
-    // Devuelve el propio cliente ($this) para poder encadenar llamadas
+    // Devuelve el propio cliente ($this) para poder encadenar llamadas.
+    // Si no se puede alquilar lanza una excepción, que captura quien llame al método
     public function alquilar(Soporte $s): self
     {
-        if (!in_array($s, $this->soportesAlquilados, true)) {
-            if (count($this->soportesAlquilados) < $this->maxAlquilerConcurrente) {
-                $this->soportesAlquilados[] = $s;
-                $this->numSoportesAlquilados++;
-                echo "<br><br>Alquilado soporte a: {$this->nombre}";
-                $s->muestraResumen();
-            } else {
-                echo "<br><br>Este cliente tiene " . count($this->soportesAlquilados) . " elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo";
-            }
-        } else {
-            echo "<br><br>El cliente ya tiene alquilado el soporte {$s->titulo}";
+        if ($this->tieneAlquilado($s)) {
+            throw new SoporteYaAlquiladoException("El cliente ya tiene alquilado el soporte {$s->titulo}");
         }
+
+        if ($s->alquilado) {
+            throw new SoporteYaAlquiladoException("El soporte {$s->titulo} ya está alquilado por otro cliente");
+        }
+
+        $total = count($this->soportesAlquilados);
+        if ($total >= $this->maxAlquilerConcurrente) {
+            throw new CupoSuperadoException("Este cliente tiene {$total} elementos alquilados. No puede alquilar más en este videoclub hasta que no devuelva algo");
+        }
+
+        $this->soportesAlquilados[] = $s;
+        $this->numSoportesAlquilados++;
+        $s->alquilado = true;
+        echo "<br><br>Alquilado soporte a: {$this->nombre}";
+        $s->muestraResumen();
+
         return $this;
     }
 
@@ -59,22 +77,23 @@ class Cliente
         return false;
     }
 
-    public function devolver(int $numSoporte): bool
+    // Igual que alquilar: devuelve $this o lanza una excepción
+    public function devolver(int $numSoporte): self
     {
         if (count($this->soportesAlquilados) === 0) {
-            echo "<br><br>Este cliente no tiene alquilado ningún elemento";
-            return false;
+            throw new SoporteNoEncontradoException("Este cliente no tiene alquilado ningún elemento");
         }
 
-        for ($i = 0; $i < count($this->soportesAlquilados); $i++) {
-            if ($this->soportesAlquilados[$i]->getNumero() === $numSoporte) {
+        foreach ($this->soportesAlquilados as $i => $soporte) {
+            if ($soporte->getNumero() === $numSoporte) {
                 array_splice($this->soportesAlquilados, $i, 1);
-                echo "<br><br>Soporte devuelto correctamente.";
-                return true;
+                $soporte->alquilado = false;
+                echo "<br><br>Soporte devuelto correctamente: {$soporte->titulo}";
+                return $this;
             }
         }
-        echo "<br><br>No se ha podido encontrar el soporte en los alquileres de este cliente.";
-        return false;
+
+        throw new SoporteNoEncontradoException("No se ha podido encontrar el soporte en los alquileres de este cliente.");
     }
 
     public function listaAlquileres(): void

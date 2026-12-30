@@ -5,6 +5,7 @@ use Dwes\ProyectoVideoclub\CintaVideo;
 use Dwes\ProyectoVideoclub\Dvd;
 use Dwes\ProyectoVideoclub\Juego;
 use Dwes\ProyectoVideoclub\Cliente;
+use Dwes\ProyectoVideoclub\Util\VideoclubException;
 
 //instanciamos un par de objetos cliente
 $cliente1 = new Cliente("Bruce Wayne", 23);
@@ -25,18 +26,45 @@ $cliente1->alquilar($soporte1)
     ->alquilar($soporte2)
     ->alquilar($soporte3);
 
+//Cliente lanza excepciones, así que cada operación que puede fallar va en su propio try/catch:
+//si fueran todas en el mismo, al primer fallo no se ejecutarían las siguientes
+
 //voy a intentar alquilar de nuevo un soporte que ya tiene alquilado
-$cliente1->alquilar($soporte1);
+try {
+    $cliente1->alquilar($soporte1);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}
 //el cliente tiene 3 soportes en alquiler como máximo
 //este soporte no lo va a poder alquilar
-$cliente1->alquilar($soporte4);
+try {
+    $cliente1->alquilar($soporte4);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}
 //este soporte no lo tiene alquilado
-$cliente1->devolver(4);
+try {
+    $cliente1->devolver(4);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}
 //devuelvo un soporte que sí que tiene alquilado
-$cliente1->devolver(2);
+try {
+    $cliente1->devolver(2);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}
 //alquilo otro soporte
-$cliente1->alquilar($soporte4);
+try {
+    $cliente1->alquilar($soporte4);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}
 //listo los elementos alquilados
 $cliente1->listaAlquileres();
 //este cliente no tiene alquileres
-$cliente2->devolver(2);
+try {
+    $cliente2->devolver(2);
+} catch (VideoclubException $e) {
+    echo "<br><br>" . $e->getMessage();
+}

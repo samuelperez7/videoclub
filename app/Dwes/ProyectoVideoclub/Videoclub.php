@@ -1,6 +1,12 @@
 <?php
 namespace Dwes\ProyectoVideoclub;
 
+use Dwes\ProyectoVideoclub\Util\ClienteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\CupoSuperadoException;
+use Dwes\ProyectoVideoclub\Util\SoporteNoEncontradoException;
+use Dwes\ProyectoVideoclub\Util\SoporteYaAlquiladoException;
+use Dwes\ProyectoVideoclub\Util\VideoclubException;
+
 class Videoclub
 {
     private string $nombre;
@@ -8,10 +14,23 @@ class Videoclub
     private int $numProductos = 0;
     private array $socios = [];
     private int $numSocios = 0;
+    private int $numProductosAlquilados = 0; // alquilados ahora mismo: sube al alquilar y baja al devolver
+    private int $numTotalAlquileres = 0;     // todos los alquileres realizados: nunca baja
 
     public function __construct(string $nombre)
     {
         $this->nombre = $nombre;
+    }
+
+    // Getters
+    public function getNumProductosAlquilados(): int
+    {
+        return $this->numProductosAlquilados;
+    }
+
+    public function getNumTotalAlquileres(): int
+    {
+        return $this->numTotalAlquileres;
     }
 
     private function incluirProducto(Soporte $producto): void
@@ -73,35 +92,96 @@ class Videoclub
     // Devuelve el propio videoclub ($this) para poder encadenar llamadas
     public function alquilaSocioProducto(int $numeroCliente, int $numeroSoporte): self
     {
-        $socio = $this->buscarSocio($numeroCliente);
-        $producto = $this->buscarProducto($numeroSoporte);
-
-        if ($socio === null || $producto === null) {
-            echo "<br>No se ha podido realizar el alquiler: socio o producto inexistente.";
-            return $this;
+        try {
+            $socio = $this->buscarSocio($numeroCliente);
+            $producto = $this->buscarProducto($numeroSoporte);
+            $this->registrarAlquiler($socio, $producto);
+        } catch (VideoclubException $e) {
+            // Al ser la clase madre, captura cualquiera de las excepciones de la aplicación
+            echo "<br><br>" . $e->getMessage();
         }
 
-        $socio->alquilar($producto);
         return $this;
     }
 
-    private function buscarSocio(int $numeroCliente): ?Cliente
+    // Alquila varios productos a un socio: o se alquilan todos o no se alquila ninguno
+    public function alquilarSocioProductos(int $numSocio, array $numerosProductos): self
+    {
+        try {
+            $socio = $this->buscarSocio($numSocio);
+
+            // Primero comprobamos todo, sin alquilar nada todavía
+            $productos = [];
+            foreach (array_unique($numerosProductos) as $numeroProducto) {
+                $producto = $this->buscarProducto($numeroProducto);
+                if ($producto->alquilado) {
+                    throw new SoporteYaAlquiladoException("El soporte {$producto->titulo} no está disponible. No se ha alquilado ninguno");
+                }
+                $productos[] = $producto;
+            }
+
+            if (count($productos) > $socio->getCupoDisponible()) {
+                throw new CupoSuperadoException("El socio {$socio->nombre} solo puede alquilar {$socio->getCupoDisponible()} más. No se ha alquilado ninguno");
+            }
+
+            // Si hemos llegado hasta aquí, se pueden alquilar todos
+            foreach ($productos as $producto) {
+                $this->registrarAlquiler($socio, $producto);
+            }
+        } catch (VideoclubException $e) {
+            echo "<br><br>" . $e->getMessage();
+        }
+
+        return $this;
+    }
+
+    public function devolverSocioProducto(int $numSocio, int $numeroProducto): self
+    {
+        try {
+            $this->buscarSocio($numSocio)->devolver($numeroProducto);
+            $this->numProductosAlquilados--;
+        } catch (VideoclubException $e) {
+            echo "<br><br>" . $e->getMessage();
+        }
+
+        return $this;
+    }
+
+    // Devuelve varios productos. Si uno falla, se informa y se sigue con los demás
+    public function devolverSocioProductos(int $numSocio, array $numerosProductos): self
+    {
+        foreach ($numerosProductos as $numeroProducto) {
+            $this->devolverSocioProducto($numSocio, $numeroProducto);
+        }
+
+        return $this;
+    }
+
+    // Alquila y actualiza los contadores. Si alquilar() lanza una excepción, no se cuenta
+    private function registrarAlquiler(Cliente $socio, Soporte $producto): void
+    {
+        $socio->alquilar($producto);
+        $this->numProductosAlquilados++;
+        $this->numTotalAlquileres++;
+    }
+
+    private function buscarSocio(int $numeroCliente): Cliente
     {
         foreach ($this->socios as $socio) {
             if ($socio->getNumero() === $numeroCliente) {
                 return $socio;
             }
         }
-        return null;
+        throw new ClienteNoEncontradoException("No existe el socio {$numeroCliente} en el videoclub");
     }
 
-    private function buscarProducto(int $numeroSoporte): ?Soporte
+    private function buscarProducto(int $numeroSoporte): Soporte
     {
         foreach ($this->productos as $producto) {
             if ($producto->getNumero() === $numeroSoporte) {
                 return $producto;
             }
         }
-        return null;
+        throw new SoporteNoEncontradoException("No existe el soporte {$numeroSoporte} en el videoclub");
     }
 }

@@ -7,6 +7,7 @@ namespace Dwes\ProyectoVideoclub;
 // Los hijos no necesitan poner "implements Resumible": lo heredan de Soporte.
 abstract class Soporte implements Resumible{
     public string $titulo;
+    public bool $alquilado = false; // true mientras lo tenga alquilado algún cliente
     protected int $numero;
     private float $precio;
 
