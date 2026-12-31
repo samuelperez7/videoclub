@@ -87,6 +87,7 @@ class Cliente
         foreach ($this->soportesAlquilados as $i => $soporte) {
             if ($soporte->getNumero() === $numSoporte) {
                 array_splice($this->soportesAlquilados, $i, 1);
+                $this->numSoportesAlquilados = max(0, $this->numSoportesAlquilados - 1);
                 $soporte->alquilado = false;
                 echo "<br><br>Soporte devuelto correctamente: {$soporte->titulo}";
                 return $this;

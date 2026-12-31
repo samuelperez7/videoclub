@@ -42,5 +42,3 @@ class Juego extends Soporte {
         $this->muestraJugadoresPosibles();
     }
 }
-
-?>

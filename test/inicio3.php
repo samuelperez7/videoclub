@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__."/autoload.php"; // No incluimos nada más
+include_once __DIR__ . "/../vendor/autoload.php"; // No incluimos nada más
 
 use Dwes\ProyectoVideoclub\Videoclub;
 

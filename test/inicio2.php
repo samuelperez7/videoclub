@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__."/autoload.php"; // No incluimos nada más
+include_once __DIR__ . "/../vendor/autoload.php"; // No incluimos nada más
 
 use Dwes\ProyectoVideoclub\CintaVideo;
 use Dwes\ProyectoVideoclub\Dvd;
@@ -50,7 +50,7 @@ try {
 }
 //devuelvo un soporte que sí que tiene alquilado
 try {
-    $cliente1->devolver(2);
+    $cliente1->devolver(23);
 } catch (VideoclubException $e) {
     echo "<br><br>" . $e->getMessage();
 }

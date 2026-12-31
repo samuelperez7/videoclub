@@ -17,4 +17,3 @@ class CintaVideo extends Soporte {
         echo "<br>Duración: {$this->duracion} minutos";
     }
 }
-?>
